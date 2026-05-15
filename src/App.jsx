@@ -1631,11 +1631,10 @@ function AiTutor() {
       const history = msgs.map(m => ({ role: m.role==="ai"?"assistant":"user", content: m.text }));
       history.push({ role:"user", content:`[CONTEXT: ${ctx}]\n\nStudent: ${text}` });
 
-      const res = await fetch("https://api.anthropic.com/v1/messages", {
+      const res = await fetch("/api/ai-tutor", {
         method:"POST",
         headers:{ "Content-Type":"application/json" },
         body: JSON.stringify({
-          model:"claude-sonnet-4-20250514", max_tokens:900,
           system:`You are a warm, expert AI Structural Engineering Tutor inside StructaLab, a structural STEM learning app by UiTM Malaysia. You have live data about their design. Rules: (1) Be concise with **bold** and bullet points. (2) Reference specific member IDs and force values when relevant. (3) Always be encouraging. (4) Keep responses under 180 words unless depth is clearly needed.`,
           messages: history,
         }),
@@ -1844,13 +1843,5 @@ function ForcePill({ m }) {
         </span>
       </div>
     </div>
-  );
-}
-
-function Info({ size, style: st }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={st}>
-      <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
-    </svg>
   );
 }
